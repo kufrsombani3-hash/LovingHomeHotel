@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - loving Home Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="photo/logo.png" alt="شعار loving Home Hotel" class="logo-img">
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="service.html" class="active">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="boking.html">احجز الآن</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="zoom-controls">
+  <button onclick="zoomIn()">A+</button>
+  <button onclick="zoomOut()">A-</button>
+  <button onclick="resetZoom()">Reset</button>
+</div>
+        
+    </header>
+
+    <main>
+        <!-- عنوان الصفحة -->
+        <div class="page-header">
+            <h1>خدماتنا <span class="highlight">المتميزة</span></h1>
+            <p>نقدم لحيواناتك الأليفة أفضل رعاية في هونغ كونغ</p>
+        </div>
+
+        <!-- ===== الخدمة 1: صالة للحلاقة ومنتجع (صورة عاليسار وشرح عاليمين) ===== -->
+        <section class="service-block">
+            <div class="service-container">
+                <div class="service-image">
+                    <div class="image-placeholder salon-bg">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <h2>صالة للحلاقة <span class="turquoise">ومنتجع</span></h2>
+                    <p>نقدم لحيوانك الأليف تجربة استرخاء وتدليل كاملة في منتجعنا المخصص، مع صالة حلاقة احترافية باستخدام أحدث المعدات والمنتجات الآمنة.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> حلاقة وتصفيف بأيدي متخصصين</li>
+                        <li><i class="fas fa-check-circle"></i> حمامات بخار وتدليك</li>
+                        <li><i class="fas fa-check-circle"></i> منتجات طبيعية وعضوية</li>
+                        <li><i class="fas fa-check-circle"></i> عناية بالأظافر والأذنين</li>
+                    </ul>
+                    <a href="boking.html" class="btn btn-turquoise">احجز موعد حلاقة</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== الخدمة 2: غرف مزودة بتدفئة/تبريد تحت الأرضية وتلفزيون (صورة عاليمين وشرح عاليسار) ===== -->
+        <section class="service-block reverse">
+            <div class="service-container">
+                <div class="service-image">
+                    <div class="image-placeholder room-bg">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <h2>غرف <span class="orange">فاخرة</span></h2>
+                    <p>غرف مريحة وآمنة لحيوانك الأليف مزودة بأحدث وسائل الراحة لضمان إقامة ممتعة.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> تدفئة/تبريد تحت الأرضية</li>
+                        <li><i class="fas fa-check-circle"></i> تلفزيون بشاشة مسطحة</li>
+                        <li><i class="fas fa-check-circle"></i> أسرة مريحة ومبطنة</li>
+                        <li><i class="fas fa-check-circle"></i> إضاءة ليلية هادئة</li>
+                    </ul>
+                    <a href="boking.html" class="btn btn-orange">احجز غرفة </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== الخدمة 3: خدمة التوصيل "من وإلى المكان" (صورة عاليسار وشرح عاليمين) ===== -->
+        <section class="service-block">
+            <div class="service-container">
+                <div class="service-image">
+                    <div class="image-placeholder delivery-bg">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <h2>خدمة التوصيل <span class="turquoise">من وإلى المكان</span></h2>
+                    <p>نوفر خدمة نقل مريحة وآمنة لحيوانك الأليف من وإلى الفندق في جميع أنحاء هونغ كونغ.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> سيارات مجهزة خصيصاً</li>
+                        <li><i class="fas fa-check-circle"></i> سائقين مدربين للتعامل مع الحيوانات</li>
+                        <li><i class="fas fa-check-circle"></i> أقفاص ثابتة وآمنة</li>
+                        <li><i class="fas fa-check-circle"></i> تغطية جميع مناطق هونغ كونغ</li>
+                    </ul>
+                    <a href="boking.html" class="btn btn-turquoise">اطلب التوصيل</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== الخدمة 4: مراعي خارجية آمنة (صورة عاليمين وشرح عاليسار) ===== -->
+        <section class="service-block reverse">
+            <div class="service-container">
+                <div class="service-image">
+                    <div class="image-placeholder pasture-bg">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <h2>مراعي خارجية <span class="orange">آمنة</span></h2>
+                    <p>مساحات خضراء واسعة ومحاطة بالكامل لضمان سلامة حيوانك أثناء اللعب والركض بحرية.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> مساحات خضراء طبيعية</li>
+                        <li><i class="fas fa-check-circle"></i> أسوار عالية وآمنة</li>
+                        <li><i class="fas fa-check-circle"></i> مراقبة مستمرة بالفيديو</li>
+                        <li><i class="fas fa-check-circle"></i> مناطق مظللة للراحة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== الخدمة 5: خدمات بيطرية متاحة على مدار 24 ساعة (صورة عاليسار وشرح عاليمين) ===== -->
+        <section class="service-block">
+            <div class="service-container">
+                <div class="service-image">
+                    <div class="image-placeholder vet-bg">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                </div>
+                <div class="service-details">
+                    <h2>خدمات بيطرية <span class="turquoise">24 ساعة</span></h2>
+                    <p>فريق بيطري متخصص على مدار الساعة لضمان صحة وسلامة حيوانك الأليف في أي وقت.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> طوارئ 24/7</li>
+                        <li><i class="fas fa-check-circle"></i> فحوصات دورية شاملة</li>
+                        <li><i class="fas fa-check-circle"></i> تطعيمات وأدوية</li>
+                        <li><i class="fas fa-check-circle"></i> استشارات فورية</li>
+                    </ul>
+                    <a href="boking.html" class="btn btn-turquoise">احجز موعد مع الطبيب</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== قسم المرافق الأخرى ===== -->
+        <section class="facilities-section">
+            <h2 class="section-title">مرافق <span class="orange">أخرى</span></h2>
+            
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>مراقبة الحيوانات الأليفة</h3>
+                    <p>كاميرات مراقبة على مدار الساعة لمتابعة حيوانك من هاتفك</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h3>التمشية في الغابات</h3>
+                    <p>نزهات يومية في الغابات القريبة مع مشرفين متخصصين</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>مساحة عشب خاصة</h3>
+                    <p>حديقة خاصة مغلقة للعب والاسترخاء بأمان تام</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                    <h3>حظيرة لعب داخلية</h3>
+                    <p>صالة لعب مغلقة مجهزة بالألعاب والأنفاق</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== قسم الخريطة ===== -->
+        <section class="map-section">
+            <h2 class="section-title">موقعنا في <span class="turquoise">هونغ كونغ</span></h2>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14760.588078159135!2d114.158711!3d22.319303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3403e2f3d8b0c1b3%3A0x9a8c9e9c9d9f9e9c!2sHong%20Kong!5e0!3m2!1sen!2shk!4v1700000000000!5m2!1sen!2shk" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                </iframe>
+            </div>
+            
+            <div class="map-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>مبنى سنترال، الطابق 15، 99 شارع الملكة، هونغ كونغ</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><i class="fas fa-phone"></i> رقم هونغ كونغ: +852 6347 9182</p>
+                <p><i class="fas fa-map-marker-alt"></i> العنوان: هونغ كونغ، شارع الموقع</p>
+                <p><i class="fas fa-email"></i> البريد الإلكتروني:  lovinghome11@gmail.com</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/lovinghome.hotel/?next=%2F" target="_blank"><i class="fab fa-instagram"></i></a>
+               
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 جميع الحقوق محفوظة لـ loving Home Hotel </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

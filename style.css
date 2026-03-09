@@ -1,0 +1,1717 @@
+/* style.css - التصميم الكامل */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #FAF7F2;
+    color: #4A2C1A;
+    line-height: 1.6;
+}
+
+/* ===== الهيدر ===== */
+header {
+    background-color: #6B9AC4;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo-img {
+    height: 70px; /* ارتفاع الشعار */
+    width: auto;
+    display: block;
+}
+
+/* ===== القائمة ===== */
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.navbar ul li a {
+    color: #FAF7F2;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background-color: #E67A4D;
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    color: #E67A4D;
+}
+
+.navbar ul li a:hover::before,
+.navbar ul li a.active::before {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+
+/* ===== العنوان الرئيسي ===== */
+.welcome-title {
+    text-align: center;
+    padding: 3rem 1rem 1rem;
+}
+
+.welcome-title h1 {
+    font-size: 3.5rem;
+    color: #4A2C1A;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+}
+
+.welcome-title h1::before,
+.welcome-title h1::after {
+    content: '✦';
+    color: #6B9AC4;
+    font-size: 2rem;
+    margin: 0 1rem;
+    opacity: 0.7;
+}
+
+/* ===== السلايدر ===== */
+.slider {
+    position: relative;
+    max-width: 1300px;
+    margin: 2rem auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.slides-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 600px;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* أزرار السلايدر */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #6B9AC4;
+    color: white;
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0.8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.slider-btn:hover {
+    background-color: #E67A4D;
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+}
+
+.slider-btn.prev {
+    left: 20px;
+}
+
+.slider-btn.next {
+    right: 20px;
+}
+
+/* نقاط التنقل */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background-color: white;
+    transform: scale(1.2);
+}
+
+.dot.active {
+    background-color: #6B9AC4;
+    width: 30px;
+    border-radius: 15px;
+}
+
+/* ===== الفوتر ===== */
+footer {
+    background-color: #4A2C1A;
+    color: #FAF7F2;
+    margin-top: 4rem;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: #6B9AC4;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.footer-info p {
+    margin: 1rem 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-info i {
+    color: #6B9AC4;
+    font-size: 1.3rem;
+    width: 25px;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-social a {
+    color: #FAF7F2;
+    font-size: 2rem;
+    transition: all 0.3s ease;
+    background-color: rgba(107, 154, 196, 0.2);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background-color: #E67A4D;
+    transform: translateY(-5px) rotate(360deg);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(250, 247, 242, 0.2);
+}
+
+/* ===== تحسينات الجوال ===== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .welcome-title h1 {
+        font-size: 2.2rem;
+    }
+    
+    .welcome-title h1::before,
+    .welcome-title h1::after {
+        display: none;
+    }
+    
+    .slide {
+        height: 400px;
+    }
+    
+    .slider-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-info p {
+        justify-content: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide {
+        height: 300px;
+    }
+    
+    .logo-img {
+        height: 50px;
+    }
+}
+/* ===== تنسيقات صفحة الخدمات ===== */
+/* ===== تنسيقات صفحة الخدمات ===== */
+
+/* عنوان الصفحة */
+.page-header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    background: linear-gradient(to bottom, #FAF7F2, #fff);
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    color: #4A2C1A;
+    margin-bottom: 0.5rem;
+}
+
+.page-header .highlight {
+    color: #E67A4D;
+    position: relative;
+}
+
+.page-header .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #6B9AC4;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* عنوان كل قسم */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #4A2C1A;
+    margin: 3rem 0 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: #6B9AC4;
+}
+
+.section-title .turquoise { color: #6B9AC4; }
+.section-title .orange { color: #E67A4D; }
+
+/* ===== كتل الخدمات ===== */
+.service-block {
+    padding: 2rem 1rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.service-container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    background: white;
+    border-radius: 30px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.service-block.reverse .service-container {
+    flex-direction: row-reverse;
+}
+
+.service-image {
+    flex: 0 0 300px;
+}
+
+.image-placeholder {
+    width: 300px;
+    height: 300px;
+    border-radius: 40% 60% 40% 60%;
+    background-color: #6B9AC4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    color: white;
+    box-shadow: 0 20px 40px rgba(107, 154, 196, 0.3);
+}
+
+/* ألوان مختلفة للصور */
+.salon-bg { background-color: #6B9AC4; }
+.room-bg { background-color: #E67A4D; }
+.delivery-bg { background-color: #4A2C1A; }
+.pasture-bg { background-color: #6B9AC4; }
+.vet-bg { background-color: #E67A4D; }
+
+.service-details {
+    flex: 1;
+}
+
+.service-details h2 {
+    font-size: 2.5rem;
+    color: #4A2C1A;
+    margin-bottom: 1rem;
+}
+
+.service-details h2 span.turquoise {
+    color: #6B9AC4;
+}
+
+.service-details h2 span.orange {
+    color: #E67A4D;
+}
+
+.service-details p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.service-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.service-list li {
+    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: #4A2C1A;
+}
+
+.service-list i {
+    color: #6B9AC4;
+    font-size: 1.3rem;
+}
+
+/* ===== الأزرار ===== */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-turquoise {
+    background: #6B9AC4;
+    color: white;
+}
+
+.btn-turquoise:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-orange {
+    background: #E67A4D;
+    color: white;
+}
+
+.btn-orange:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ===== قسم المرافق الأخرى ===== */
+.facilities-section {
+    background: #FAF7F2;
+    padding: 4rem 1rem;
+    margin: 3rem 0;
+}
+
+.facilities-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+.facility-card {
+    background: white;
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.facility-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(107, 154, 196, 0.1);
+}
+
+.facility-icon {
+    width: 90px;
+    height: 90px;
+    background: #6B9AC410;
+    border-radius: 30% 70% 30% 70%;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #6B9AC4;
+}
+
+.facility-card h3 {
+    font-size: 1.3rem;
+    color: #4A2C1A;
+    margin-bottom: 0.8rem;
+}
+
+.facility-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ===== قسم الخريطة ===== */
+.map-section {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-address {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    margin-top: 1rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.map-address i {
+    color: #E67A4D;
+    font-size: 1.5rem;
+}
+
+.map-address p {
+    color: #4A2C1A;
+    font-weight: 500;
+}
+
+/* ===== تحسينات للجوال ===== */
+@media (max-width: 992px) {
+    .service-container,
+    .service-block.reverse .service-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .service-list li {
+        justify-content: center;
+    }
+    
+    .facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .service-details h2 {
+        font-size: 2rem;
+    }
+    
+    .image-placeholder {
+        width: 250px;
+        height: 250px;
+        font-size: 5rem;
+    }
+    
+    .map-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .facilities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .image-placeholder {
+        width: 200px;
+        height: 200px;
+        font-size: 4rem;
+    }
+    
+    .service-container {
+        padding: 1.5rem;
+    }
+    
+    .map-address {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* ===== تنسيقات صفحة الباقات ===== */
+
+/* عنوان الصفحة */
+.page-header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    background: linear-gradient(to bottom, #FAF7F2, #fff);
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    color: #4A2C1A;
+    margin-bottom: 0.5rem;
+}
+
+.page-header .highlight {
+    color: #E67A4D;
+    position: relative;
+}
+
+.page-header .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #6B9AC4;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* عنوان كل قسم */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #4A2C1A;
+    margin: 3rem 0 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: #6B9AC4;
+}
+
+.section-title .turquoise { color: #6B9AC4; }
+.section-title .orange { color: #E67A4D; }
+
+/* ===== قسم الباقات ===== */
+.packages-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.packages-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* بطاقة الباقة */
+.package-card {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* الباقة المميزة - برتقالي فاتح */
+.package-card.featured {
+    background: #FFF3E6;  /* برتقالي فاتح جداً */
+    border-top: 5px solid #E67A4D;
+}
+
+/* الباقة الكلاسيكية - وردي فاتح */
+.package-card.classic {
+    background: #FDE9F0;  /* وردي فاتح جداً */
+    border-top: 5px solid #F4A2B8;  /* وردي */
+}
+
+/* باقة اليوم الواحد - بيج غامق */
+.package-card.day {
+    background: #EDE5D8;  /* بيج غامق */
+    border-top: 5px solid #C4A27A;  /* بني فاتح */
+}
+
+/* شارة الأكثر طلباً */
+.package-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #E67A4D;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(230, 122, 77, 0.3);
+}
+
+/* رأس الباقة */
+.package-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+}
+
+.package-header h2 {
+    font-size: 2rem;
+    color: #4A2C1A;
+    margin-bottom: 1rem;
+}
+
+.package-price {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #4A2C1A;
+    line-height: 1;
+}
+
+.package-price span {
+    font-size: 1rem;
+    font-weight: normal;
+    color: #666;
+}
+
+/* محتوى الباقة */
+.package-content {
+    text-align: center;
+}
+
+.package-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+.package-features li {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: #4A2C1A;
+}
+
+.package-features i {
+    font-size: 1.3rem;
+}
+
+.package-card.featured .package-features i {
+    color: #E67A4D;
+}
+
+.package-card.classic .package-features i {
+    color: #F4A2B8;
+}
+
+.package-card.day .package-features i {
+    color: #C4A27A;
+}
+
+/* أزرار الباقات */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-orange {
+    background: #E67A4D;
+    color: white;
+}
+
+.btn-orange:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-pink {
+    background: #F4A2B8;
+    color: white;
+}
+
+.btn-pink:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-beige {
+    background: #C4A27A;
+    color: white;
+}
+
+.btn-beige:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-turquoise {
+    background: #6B9AC4;
+    color: white;
+}
+
+.btn-turquoise:hover {
+    background: #4A2C1A;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ===== ملاحظة الباقات المخصصة ===== */
+.custom-packages-note {
+    background: white;
+    border-radius: 80px 20px 80px 20px;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 3rem auto;
+    box-shadow: 0 15px 40px rgba(107, 154, 196, 0.1);
+    border: 1px solid rgba(107, 154, 196, 0.2);
+}
+
+.note-icon {
+    flex: 0 0 80px;
+    height: 80px;
+    background: #6B9AC4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+}
+
+.note-content h3 {
+    font-size: 1.8rem;
+    color: #4A2C1A;
+    margin-bottom: 0.5rem;
+}
+
+.note-content p {
+    color: #666;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* ===== جدول المقارنة ===== */
+.comparison-section {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.comparison-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+thead th {
+    padding: 1.5rem;
+    font-size: 1.3rem;
+    color: #4A2C1A;
+    border-bottom: 3px solid #6B9AC4;
+}
+
+.featured-header {
+    color: #E67A4D !important;
+}
+
+.classic-header {
+    color: #F4A2B8 !important;
+}
+
+.day-header {
+    color: #C4A27A !important;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #FAF7F2;
+}
+
+td:first-child {
+    text-align: right;
+    font-weight: 600;
+    color: #4A2C1A;
+}
+
+td i.fa-check {
+    color: #6B9AC4;
+    font-size: 1.2rem;
+}
+
+td i.fa-times {
+    color: #E67A4D;
+    font-size: 1.2rem;
+}
+
+tr:hover {
+    background: #FAF7F2;
+}
+
+/* ===== الأسئلة الشائعة ===== */
+.faq-section {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.faq-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.faq-question i {
+    color: #6B9AC4;
+    font-size: 1.5rem;
+}
+
+.faq-question h3 {
+    font-size: 1.3rem;
+    color: #4A2C1A;
+}
+
+.faq-item p {
+    color: #666;
+    line-height: 1.8;
+    padding-right: 2.5rem;
+}
+
+/* ===== تحسينات للجوال ===== */
+@media (max-width: 992px) {
+    .packages-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .packages-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto 2rem;
+    }
+    
+    .custom-packages-note {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 30px;
+        padding: 2rem;
+    }
+    
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .package-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .package-price {
+        font-size: 2.5rem;
+    }
+    
+    .package-features li {
+        font-size: 1rem;
+    }
+    
+    .note-content h3 {
+        font-size: 1.5rem;
+    }
+}
+/* ===== تنسيقات صفحة الحجز ===== */
+
+/* قسم الحجز الرئيسي */
+.booking-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== الجانب الأيمن - معلومات ===== */
+.booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: #FAF7F2;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    color: #4A2C1A;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-card h3 i {
+    color: #6B9AC4;
+}
+
+.info-card ul {
+    list-style: none;
+}
+
+.info-card ul li {
+    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #4A2C1A;
+}
+
+.info-card ul li i {
+    color: #6B9AC4;
+}
+
+.contact-card p {
+    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #4A2C1A;
+}
+
+.contact-card i {
+    color: #E67A4D;
+    width: 20px;
+}
+
+.hours-card p {
+    margin: 0.5rem 0;
+    color: #4A2C1A;
+}
+
+/* ===== الجانب الأيسر - النموذج ===== */
+.booking-form-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.booking-form-wrapper h2 {
+    font-size: 2rem;
+    color: #4A2C1A;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #FAF7F2;
+}
+
+.form-section h3 {
+    font-size: 1.3rem;
+    color: #4A2C1A;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-section h3 i {
+    color: #6B9AC4;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #4A2C1A;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #FAF7F2;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #FAF7F2;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #6B9AC4;
+    background: white;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-left: 0.5rem;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+}
+
+/* حقول التوصيل المخفية */
+.pickup-details {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #FAF7F2;
+    border-radius: 10px;
+}
+
+/* ملخص السعر */
+.price-summary {
+    background: #FAF7F2;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    color: #4A2C1A;
+}
+
+.price-row.total {
+    border-top: 2px solid #6B9AC4;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* أزرار النموذج */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-large {
+    flex: 2;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+.btn-reset {
+    flex: 1;
+    background: #FAF7F2;
+    color: #4A2C1A;
+    border: 2px solid #FAF7F2;
+}
+
+.btn-reset:hover {
+    background: #e5e0d8;
+    transform: translateY(-2px);
+}
+
+/* شروط وأحكام */
+.terms-group {
+    margin: 1.5rem 0;
+}
+
+.terms-group a {
+    color: #6B9AC4;
+    text-decoration: none;
+}
+
+.terms-group a:hover {
+    text-decoration: underline;
+}
+
+/* ===== سياسة الإلغاء ===== */
+.cancellation-section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.cancellation-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.cancel-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(107, 154, 196, 0.1);
+}
+
+.cancel-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+}
+
+.cancel-icon.green {
+    background: rgba(107, 154, 196, 0.2);
+    color: #6B9AC4;
+}
+
+.cancel-icon.orange {
+    background: rgba(230, 122, 77, 0.2);
+    color: #E67A4D;
+}
+
+.cancel-icon.red {
+    background: rgba(74, 44, 26, 0.2);
+    color: #4A2C1A;
+}
+
+.cancel-card h3 {
+    color: #4A2C1A;
+    margin-bottom: 0.5rem;
+}
+
+.cancel-card p {
+    color: #666;
+}
+
+.cancellation-note {
+    color: #E67A4D;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+/* ===== أسئلة سريعة ===== */
+.quick-faq {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.faq-simple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.faq-simple-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.faq-simple-item i {
+    color: #6B9AC4;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.faq-simple-item p {
+    color: #4A2C1A;
+    line-height: 1.6;
+}
+
+/* ===== تحسينات للجوال ===== */
+@media (max-width: 992px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .faq-simple {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .cancellation-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .faq-simple {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .booking-form-wrapper {
+        padding: 1.5rem;
+    }
+}
+/* ===== تنسيقات صفحة اتصل بنا ===== */
+
+/* ===== صفحة اتصل بنا البسيطة ===== */
+
+.contact-simple {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.contact-simple-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* معلومات الاتصال */
+.contact-info-simple h2,
+.contact-form-simple h2 {
+    color: #4A2C1A;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.contact-info-simple h2::after,
+.contact-form-simple h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background: #6B9AC4;
+}
+
+.info-item-simple {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.info-item-simple i {
+    font-size: 1.5rem;
+    width: 30px;
+    margin-top: 0.3rem;
+}
+
+.info-item-simple h3 {
+    color: #4A2C1A;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.info-item-simple p {
+    color: #666;
+    margin: 0.2rem 0;
+}
+
+/* السوشل ميديا */
+.social-simple {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.social-simple a {
+    width: 40px;
+    height: 40px;
+    background: #FAF7F2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4A2C1A;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-simple a:hover {
+    background: #6B9AC4;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* نموذج الاتصال */
+.contact-form-simple .form-group {
+    margin-bottom: 1.2rem;
+}
+
+.contact-form-simple label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #4A2C1A;
+    font-weight: 500;
+}
+
+.contact-form-simple input,
+.contact-form-simple textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #FAF7F2;
+    border-radius: 8px;
+    background: #FAF7F2;
+    font-size: 1rem;
+}
+
+.contact-form-simple input:focus,
+.contact-form-simple textarea:focus {
+    outline: none;
+    border-color: #6B9AC4;
+    background: white;
+}
+
+.contact-form-simple button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* خريطة بسيطة */
+.map-simple {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.map-simple-container {
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.map-simple-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* للجوال */
+@media (max-width: 768px) {
+    .contact-simple-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .info-item-simple {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .social-simple {
+        justify-content: center;
+    }
+    
+    .contact-info-simple h2::after,
+    .contact-form-simple h2::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+    
+    .contact-info-simple h2,
+    .contact-form-simple h2 {
+        text-align: center;
+    }
+}
+
+
+.reviews{
+text-align:center;
+padding:40px;
+background:#f8f8f8;
+}
+
+.review-box{
+background:white;
+padding:20px;
+margin:15px auto;
+max-width:400px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.review-box span{
+color:gold;
+font-size:18px;
+}
+
+
+
+
+.faq{
+max-width:800px;
+margin:40px auto;
+padding:20px;
+}
+
+.faq h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.faq-item{
+background:#f5f5f5;
+padding:15px;
+margin-bottom:10px;
+border-radius:8px;
+}
+
+.faq-item h3{
+margin-bottom:8px;
+}

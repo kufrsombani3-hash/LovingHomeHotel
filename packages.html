@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الباقات - loving Home Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="photo/logo.png" alt="شعار loving Home Hotel" class="logo-img">
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="service.html">الخدمات</a></li>
+                    <li><a href="packages.html" class="active">الباقات</a></li>
+                    <li><a href="boking.html">احجز الآن</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="zoom-controls">
+  <button onclick="zoomIn()">A+</button>
+  <button onclick="zoomOut()">A-</button>
+  <button onclick="resetZoom()">Reset</button>
+</div>
+        
+       
+    </header>
+
+    <main>
+        <!-- عنوان الصفحة -->
+        <div class="page-header">
+            <h1>باقاتنا <span class="highlight">المتميزة</span></h1>
+            <p>اختر الباقة المناسبة لحيوانك الأليف</p>
+        </div>
+
+        <!-- ===== قسم الباقات ===== -->
+        <section class="packages-section">
+            <div class="packages-container">
+                
+                <!-- الباقة المميزة - برتقالي فاتح -->
+                <div class="package-card featured">
+                    <div class="package-badge">الأكثر طلباً</div>
+                    <div class="package-header">
+                        <h2>الباقة المميزة</h2>
+                        <div class="package-price">250<span> دولار / يوم</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> المشي ٤ مرات يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> ممارسة ٤ أنشطة يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> مساحة عشب خاصة</li>
+                            <li><i class="fas fa-check-circle"></i> تحديثات/صور يومية</li>
+                            <li><i class="fas fa-check-circle"></i> مكافآت (حسب اتفاق مع صاحب الحيوان)</li>
+                        </ul>
+                        <a href="boking.html" class="btn btn-orange">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- الباقة الكلاسيكية - وردي فاتح -->
+                <div class="package-card classic">
+                    <div class="package-header">
+                        <h2>الباقة الكلاسيكية</h2>
+                        <div class="package-price">180<span> دولار / يوم</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> المشي ٣ مرات يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> ممارسة ٣ أنشطة يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> حظيرة لعب داخلية</li>
+                            <li><i class="fas fa-check-circle"></i> منطقة للاسترخاء</li>
+                            <li><i class="fas fa-check-circle"></i> جلسة عناية وتنظيم</li>
+                        </ul>
+                        <a href="boking.html" class="btn btn-pink">احجز الآن</a>
+                    </div>
+                </div>
+
+                <!-- باقة اليوم الواحد - بيج غامق -->
+                <div class="package-card day">
+                    <div class="package-header">
+                        <h2>باقة اليوم الواحد</h2>
+                        <div class="package-price">120<span> دولار / يوم</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> المشي مرتين يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> منطقة لعبة خارجية</li>
+                            <li><i class="fas fa-check-circle"></i> مسار الرشاقة</li>
+                            <li><i class="fas fa-check-circle"></i> حفر حفرة في الرمل</li>
+                        </ul>
+                        <a href="boking.html" class="btn btn-beige">احجز الآن</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ملاحظة الباقات المخصصة -->
+            <div class="custom-packages-note">
+                <div class="note-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="note-content">
+                    <h3>باقات مخصصة للإقامات الطويلة</h3>
+                    <p>نتوفر حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية. يرجى التواصل معنا لترتيب أي حزم مخصصة.</p>
+                    <a href="boking.html" class="btn btn-turquoise">تواصل معنا</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== جدول مقارنة الباقات (اختياري) ===== -->
+        <section class="comparison-section">
+            <h2 class="section-title">مقارنة <span class="turquoise">الباقات</span></h2>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الميزة</th>
+                            <th class="featured-header">المميزة</th>
+                            <th class="classic-header">الكلاسيكية</th>
+                            <th class="day-header">اليوم الواحد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>المشي يومياً</td>
+                            <td>4 مرات</td>
+                            <td>3 مرات</td>
+                            <td>مرتين</td>
+                        </tr>
+                        <tr>
+                            <td>الأنشطة اليومية</td>
+                            <td>4 أنشطة</td>
+                            <td>3 أنشطة</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>مساحة عشب خاصة</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>حظيرة لعب داخلية</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>منطقة استرخاء</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>تحديثات/صور يومية</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>مكافآت</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>جلسة عناية</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                        </tr>
+                        <tr>
+                            <td>مسار الرشاقة</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+       
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><i class="fas fa-phone"></i> رقم هونغ كونغ: +852 1234 5678</p>
+                <p><i class="fas fa-map-marker-alt"></i> مبنى سنترال، الطابق 15، 99 شارع الملكة، هونغ كونغ</p>
+                <p><i class="fas fa-envelope"></i> البريد الإلكتروني:  lovinghome11@gmail.com </p>
+            <div class="footer-social">
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/lovinghome.hotel/?next=%2F" target="_blank"><i class="fab fa-instagram"></i></a>
+               
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 جميع الحقوق محفوظة لـ loving Home Hotel</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

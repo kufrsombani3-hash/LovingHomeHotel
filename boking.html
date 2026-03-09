@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احجز الآن - loving Home Hotel</title>
+    <link rel="stylesheet" href="style.css">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="photo/logo.png" alt="شعار loving Home Hotel" class="logo-img">
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="service.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="boking.html" class="active">احجز الآن</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="zoom-controls">
+  <button onclick="zoomIn()">A+</button>
+  <button onclick="zoomOut()">A-</button>
+  <button onclick="resetZoom()">Reset</button>
+</div>
+       
+    </header>
+
+    <main>
+        <!-- عنوان الصفحة -->
+        <div class="page-header">
+            <h1>احجز <span class="highlight">الآن</span></h1>
+            <p>احجز مكان لحيوانك الأليف في فندقنا المتميز</p>
+        </div>
+
+        <!-- ===== نموذج الحجز ===== -->
+        <section class="booking-section">
+            <div class="booking-container">
+                
+                <!-- الجانب الأيمن: معلومات التذكير -->
+                <div class="booking-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-paw"></i> لماذا تحجز عندنا؟</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> عناية فائقة على مدار الساعة</li>
+                            <li><i class="fas fa-check-circle"></i> فريق بيطري متخصص 24/7</li>
+                            <li><i class="fas fa-check-circle"></i> مرافق ترفيهية متكاملة</li>
+                            <li><i class="fas fa-check-circle"></i> تغطية بالصور والفيديوهات يومياً</li>
+                            <li><i class="fas fa-check-circle"></i> توصيل مجاني من وإلى الفندق</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card contact-card">
+                        <h3><i class="fas fa-phone-alt"></i> للاستفسار السريع</h3>
+                        <p><i class="fas fa-phone"></i> +852 6347 9182</p>
+                        <p><i class="fab fa-whatsapp"></i> +852 6347 9182</p>
+                        <p><i class="fas fa-email"></i>  lovinghome11@gmail.com</p>
+                    </div>
+                    
+                    <div class="info-card hours-card">
+                        <h3><i class="fas fa-clock"></i> ساعات العمل</h3>
+                        <p>الاستقبال: 24 ساعة طوال الأسبوع</p>
+                        <p>تسجيل الوصول: من 2:00 ظهراً</p>
+                        <p>تسجيل المغادرة: حتى 12:00 ظهراً</p>
+                    </div>
+                </div>
+                
+                <!-- الجانب الأيسر: نموذج الحجز -->
+                <div class="booking-form-wrapper">
+                    <h2>نموذج الحجز</h2>
+                    <form class="booking-form" id="bookingForm">
+                        
+                        <!-- القسم الأول: معلومات صاحب الحيوان -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> معلومات صاحب الحيوان</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ownerName">الاسم الكامل *</label>
+                                    <input type="text" id="ownerName" name="ownerName" placeholder="أدخل اسمك الكامل" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="ownerPhone">رقم الجوال *</label>
+                                    <input type="tel" id="ownerPhone" name="ownerPhone" placeholder="+852 XXX XXX" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ownerEmail">البريد الإلكتروني *</label>
+                                    <input type="email" id="ownerEmail" name="ownerEmail" placeholder="example@email.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="ownerId">رقم الهوية/جواز السفر</label>
+                                    <input type="text" id="ownerId" name="ownerId" placeholder="اختياري">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- القسم الثاني: معلومات الحيوان -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-dog"></i> معلومات الحيوان الأليف</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="petName">اسم الحيوان *</label>
+                                    <input type="text" id="petName" name="petName" placeholder="أدخل اسم حيوانك" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="petType">نوع الحيوان *</label>
+                                    <select id="petType" name="petType" required>
+                                        <option value="">اختر النوع</option>
+                                        <option value="dog">كلب</option>
+                                        <option value="cat">قطة</option>
+                                        <option value="bird">طائر</option>
+                                        <option value="rabbit">أرنب</option>
+                                        <option value="other">آخر</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="petBreed">السلالة</label>
+                                    <input type="text" id="petBreed" name="petBreed" placeholder="مثال: جولدن ريتريفر">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="petAge">العمر</label>
+                                    <input type="text" id="petAge" name="petAge" placeholder="مثال: سنتين">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="petWeight">الوزن (كجم)</label>
+                                    <input type="number" id="petWeight" name="petWeight" step="0.1" placeholder="مثال: 15.5">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="petGender">الجنس</label>
+                                    <select id="petGender" name="petGender">
+                                        <option value="">اختر</option>
+                                        <option value="male">ذكر</option>
+                                        <option value="female">أنثى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petMedical">الحالة الصحية/ملاحظات طبية</label>
+                                <textarea id="petMedical" name="petMedical" rows="3" placeholder="هل يعاني الحيوان من أي حالة صحية؟ هل يتطلب أدوية معينة؟"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- القسم الثالث: تفاصيل الحجز -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-calendar-alt"></i> تفاصيل الحجز</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="package">اختر الباقة *</label>
+                                    <select id="package" name="package" required>
+                                        <option value="">اختر الباقة المناسبة</option>
+                                        <option value="premium">الباقة المميزة - 250 دولار/يوم</option>
+                                        <option value="classic">الباقة الكلاسيكية - 180 دولار/يوم</option>
+                                        <option value="day">باقة اليوم الواحد - 120 دولار/يوم</option>
+                                        <option value="custom">باقة مخصصة (يتم التواصل)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="service">خدمات إضافية</label>
+                                    <select id="service" name="service">
+                                        <option value="">اختر خدمة إضافية</option>
+                                        <option value="grooming">حلاقة وتجميل</option>
+                                        <option value="training">جلسات تدريب</option>
+                                        <option value="photo">جلسة تصوير</option>
+                                        <option value="swim">نشاط سباحة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkin">تاريخ الوصول *</label>
+                                    <input type="date" id="checkin" name="checkin" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="checkout">تاريخ المغادرة *</label>
+                                    <input type="date" id="checkout" name="checkout" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkinTime">وقت الوصول المتوقع</label>
+                                    <input type="time" id="checkinTime" name="checkinTime">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="checkoutTime">وقت المغادرة المتوقع</label>
+                                    <input type="time" id="checkoutTime" name="checkoutTime">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialRequests">طلبات خاصة</label>
+                                <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="هل لديك أي طلبات خاصة؟ (نوع الطعام المفضل، ألعاب مفضلة، عادات النوم...)"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- القسم الرابع: خدمة التوصيل -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-shuttle-van"></i> خدمة التوصيل</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group checkbox-group">
+                                    <input type="checkbox" id="needPickup" name="needPickup">
+                                    <label for="needPickup">أحتاج خدمة التوصيل من وإلى الفندق</label>
+                                </div>
+                            </div>
+                            
+                            <div class="pickup-details" id="pickupDetails">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pickupAddress">عنوان الاستلام</label>
+                                        <input type="text" id="pickupAddress" name="pickupAddress" placeholder="أدخل عنوان الاستلام">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="pickupTime">وقت الاستلام</label>
+                                        <input type="time" id="pickupTime" name="pickupTime">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="dropoffAddress">عنوان التسليم</label>
+                                        <input type="text" id="dropoffAddress" name="dropoffAddress" placeholder="أدخل عنوان التسليم (إذا مختلف)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- إجمالي السعر -->
+                        <div class="price-summary" id="priceSummary">
+                            <div class="price-row">
+                                <span>سعر الباقة:</span>
+                                <span id="packagePrice">٠ دولار</span>
+                            </div>
+                            <div class="price-row">
+                                <span>عدد الأيام:</span>
+                                <span id="numberOfDays">٠ يوم</span>
+                            </div>
+                            <div class="price-row">
+                                <span>الخدمات الإضافية:</span>
+                                <span id="extraServicesPrice">٠ دولار</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>الإجمالي:</span>
+                                <span id="totalPrice">٠ دولار</span>
+                            </div>
+                        </div>
+                        
+                        <!-- شروط وأحكام -->
+                        <div class="terms-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">أوافق على <a href="#">الشروط والأحكام</a> وسياسة الإلغاء *</label>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="updates" name="updates">
+                                <label for="updates">أرغب في استلام تحديثات وعروض خاصة عبر البريد الإلكتروني</label>
+                            </div>
+                        </div>
+                        
+                        <!-- أزرار الإرسال -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-orange btn-large">تأكيد الحجز</button>
+                            <button type="reset" class="btn btn-reset">إعادة ضبط</button>
+                        </div>
+                    </form>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- ===== سياسة الإلغاء ===== -->
+        <section class="cancellation-section">
+            <h2 class="section-title">سياسة <span class="orange">الإلغاء</span></h2>
+            
+            <div class="cancellation-cards">
+                <div class="cancel-card">
+                    <div class="cancel-icon green">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>قبل ٤٨ ساعة</h3>
+                    <p>استرداد كامل المبلغ</p>
+                </div>
+                
+                <div class="cancel-card">
+                    <div class="cancel-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>خلال ٢٤-٤٨ ساعة</h3>
+                    <p>استرداد ٥٠٪ من المبلغ</p>
+                </div>
+                
+                <div class="cancel-card">
+                    <div class="cancel-icon red">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h3>أقل من ٢٤ ساعة</h3>
+                    <p>لا يمكن الاسترداد</p>
+                </div>
+            </div>
+            <section class="faq">
+
+<h2>الأسئة الشائعة ℹ️</h2>
+
+<div class="faq-item">
+<h3>هل أحتاج إلى الحجز مسبقاً؟
+</h3>
+<p>نعم، نوصي بالحجز مسبقاً للتأكد من وجود مساحة متاحة لكلبك.</p>
+</div>
+
+<div class="faq-item">
+<h3>ماذا يجب أن أحضر لكلبي؟
+</h3>
+<p>يرجى إحضار طعام كلبك ولعبته المفضلة وأي تعليمات خاصة للعناية به.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>هل يمكنني إلغاء حجزي؟
+</h3>
+<p>نعم، يُسمح بالإلغاء. يُرجى الاتصال بنا قبل موعد الحجز بـ ٢٤ ساعة على الأقل.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>هل تتم مراقبة كلبي أثناء الإقامة؟
+</h3>
+<p>نعم، جميع الكلاب تخضع لإشراف طاقم مدرب لضمان سلامتها وراحتها.
+</p>
+</div>
+
+</section>
+            
+            
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><i class="fas fa-phone"></i> رقم هونغ كونغ: +852 6347 9182</p>
+                <p><i class="fas fa-map-marker-alt"></i> مبنى سنترال، الطابق 15، 99 شارع الملكة، هونغ كونغ</p>
+                <p><i class="fas fa-envelope"></i> البريد الإلكتروني: lovinghome11@gmail.com</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/lovinghome.hotel/?next=%2F" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 جميع الحقوق محفوظة لـ loving Home Hotel</p>
+        </div>
+    </footer>
+
+    <script>
+        // كود بسيط لحساب السعر وإظهار/إخفاء حقول التوصيل
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // إظهار/إخفاء حقول التوصيل
+            const needPickup = document.getElementById('needPickup');
+            const pickupDetails = document.getElementById('pickupDetails');
+            
+            if (needPickup) {
+                needPickup.addEventListener('change', function() {
+                    pickupDetails.style.display = this.checked ? 'block' : 'none';
+                });
+            }
+            
+            // حساب عدد الأيام بين تاريخين
+            const checkin = document.getElementById('checkin');
+            const checkout = document.getElementById('checkout');
+            const packageSelect = document.getElementById('package');
+            const serviceSelect = document.getElementById('service');
+            
+            const packagePriceSpan = document.getElementById('packagePrice');
+            const daysSpan = document.getElementById('numberOfDays');
+            const extraSpan = document.getElementById('extraServicesPrice');
+            const totalSpan = document.getElementById('totalPrice');
+            
+            // أسعار الباقات
+            const packagePrices = {
+                'premium': 250,
+                'classic': 180,
+                'day': 120,
+                'custom': 0
+            };
+            
+            // أسعار الخدمات الإضافية
+            const servicePrices = {
+                'grooming': 80,
+                'training': 100,
+                'photo': 60,
+                'swim': 70
+            };
+            
+            function calculatePrice() {
+                let packagePrice = 0;
+                let days = 0;
+                let extraPrice = 0;
+                
+                // حساب سعر الباقة
+                const selectedPackage = packageSelect.value;
+                if (selectedPackage && packagePrices[selectedPackage]) {
+                    packagePrice = packagePrices[selectedPackage];
+                }
+                
+                // حساب عدد الأيام
+                if (checkin.value && checkout.value) {
+                    const start = new Date(checkin.value);
+                    const end = new Date(checkout.value);
+                    const diffTime = Math.abs(end - start);
+                    days = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (days === 0) days = 1; // يوم واحد على الأقل
+                }
+                
+                // حساب الخدمات الإضافية
+                const selectedService = serviceSelect.value;
+                if (selectedService && servicePrices[selectedService]) {
+                    extraPrice = servicePrices[selectedService];
+                }
+                
+                // تحديث العرض
+                packagePriceSpan.textContent = packagePrice + ' ريال';
+                daysSpan.textContent = days + (days === 1 ? ' يوم' : ' أيام');
+                extraSpan.textContent = extraPrice + ' ريال';
+                
+                const total = (packagePrice * days) + extraPrice;
+                totalSpan.textContent = total + ' ريال';
+            }
+            
+            checkin.addEventListener('change', calculatePrice);
+            checkout.addEventListener('change', calculatePrice);
+            packageSelect.addEventListener('change', calculatePrice);
+            serviceSelect.addEventListener('change', calculatePrice);
+            
+            // منع إرسال النموذج (للتجربة)
+            const bookingForm = document.getElementById('bookingForm');
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.');
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
